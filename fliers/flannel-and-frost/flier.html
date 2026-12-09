@@ -38,8 +38,8 @@
       radial-gradient(ellipse 120% 90% at 50% 50%, transparent 70%, rgba(220,238,252,.35) 100%);
   }
 
-  canvas#snow, svg.frost { position: absolute; inset: 0; pointer-events: none; }
-  canvas#snow { z-index: 1; }
+  svg#snow, svg.frost { position: absolute; inset: 0; width: 816px; height: 1056px; pointer-events: none; }
+  svg#snow { z-index: 1; }
   svg.frost { z-index: 3; }
 
   /* ---------- header ---------- */
@@ -97,7 +97,7 @@
 </head>
 <body>
 <div class="page" id="page">
-  <canvas id="snow" width="816" height="1056"></canvas>
+  <svg id="snow" viewBox="0 0 816 1056" aria-hidden="true"></svg>
 
   <header class="header">
     <h1>Flannel<span class="amp">&amp;</span>Frost</h1>
@@ -140,25 +140,17 @@
 let seed = 20261209;
 const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
 
-/* ---------- falling snow ---------- */
+/* ---------- falling snow (vector, so it stays sharp in the PDF) ---------- */
 (function () {
-  const c = document.getElementById("snow");
-  const scale = window.devicePixelRatio || 1;
-  c.width = 816 * scale; c.height = 1056 * scale;
-  c.style.width = "816px"; c.style.height = "1056px";
-  const ctx = c.getContext("2d");
-  ctx.scale(scale, scale);
+  const svg = document.getElementById("snow");
+  let out = `<defs><radialGradient id="dot"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
   for (let i = 0; i < 260; i++) {
     const x = rnd() * 816, y = rnd() * 1056;
     const r = 0.6 + rnd() ** 2.2 * 2.8;
     const a = 0.25 + rnd() * 0.65 * (1 - y / 1400);
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 1.8);
-    g.addColorStop(0, `rgba(255,255,255,${a})`);
-    g.addColorStop(0.55, `rgba(255,255,255,${a * 0.75})`);
-    g.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(x, y, r * 1.8, 0, Math.PI * 2); ctx.fill();
+    out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.8).toFixed(2)}" fill="url(#dot)" opacity="${a.toFixed(2)}"/>`;
   }
+  svg.innerHTML = out;
 })();
 
 /* ---------- icicles, frost crystals, snowflakes ---------- */

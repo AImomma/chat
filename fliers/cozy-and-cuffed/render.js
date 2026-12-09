@@ -3,7 +3,7 @@
 // Outputs:
 //   build/cozy-and-cuffed-print.png  (2550x3300 = 8.5x11in @ 300 DPI)
 //   build/cozy-and-cuffed.pdf        (US Letter, vector text)
-//   build/cozy-and-cuffed-share.jpg  (1275x1650, for texting / email / social)
+//   build/cozy-and-cuffed-share.jpg  (2550x3300 JPG, smaller file for texting / email / social)
 const path = require("path");
 const { chromium } = require("playwright");
 
@@ -23,7 +23,7 @@ const { chromium } = require("playwright");
   }
 
   await shot(3.125, "cozy-and-cuffed-print.png", "png");
-  await shot(1.5625, "cozy-and-cuffed-share.jpg", "jpeg");
+  await shot(3.125, "cozy-and-cuffed-share.jpg", "jpeg");
 
   const page = await browser.newPage({ viewport: { width: 816, height: 1056 } });
   await page.goto(url);
