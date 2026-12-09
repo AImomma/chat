@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flannel &amp; Frost — Holiday Flier</title>
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 600; font-style: italic; src: url(fonts/fraunces-latin-600-italic.woff2); }
+  @font-face { font-family: "Fraunces"; font-weight: 900; font-style: normal; src: url(fonts/fraunces-latin-900-normal.woff2); }
+  @font-face { font-family: "Caveat"; font-weight: 500; src: url(fonts/caveat-latin-500-normal.woff2); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(fonts/caveat-latin-700-normal.woff2); }
+  @font-face { font-family: "Nunito"; font-weight: 800; src: url(fonts/nunito-latin-800-normal.woff2); }
+
+  :root {
+    --midnight: #0b1d36;
+    --navy: #16375f;
+    --ice: #cfe6f7;
+    --frost: #eef7fd;
+    --glacier: #7fb3de;
+    --silver: #dfe8ef;
+  }
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 816px; height: 1056px; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .page {
+    position: relative; width: 816px; height: 1056px; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 40% at 50% 18%, rgba(127,179,222,.28), transparent 70%),
+      linear-gradient(180deg, #0a1a31 0%, #12305a 26%, #2c5d93 48%, #6f9fcc 66%, #bcd8ef 84%, #eaf4fb 100%);
+  }
+  /* soft frosted vignette on the edges */
+  .page::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    background:
+      radial-gradient(ellipse 55% 30% at 0% 0%, rgba(235,246,255,.18), transparent 70%),
+      radial-gradient(ellipse 55% 30% at 100% 0%, rgba(235,246,255,.18), transparent 70%),
+      radial-gradient(ellipse 120% 90% at 50% 50%, transparent 70%, rgba(220,238,252,.35) 100%);
+  }
+
+  canvas#snow, svg.frost { position: absolute; inset: 0; pointer-events: none; }
+  canvas#snow { z-index: 1; }
+  svg.frost { z-index: 3; }
+
+  /* ---------- header ---------- */
+  .header { position: absolute; top: 78px; left: 0; width: 816px; text-align: center; z-index: 2; color: #fff; }
+  .eyebrow { font: 800 13px/1 "Nunito", sans-serif; letter-spacing: .34em; text-transform: uppercase; color: var(--ice); }
+  .eyebrow i { font-style: normal; margin: 0 12px; color: var(--glacier); }
+  h1 {
+    margin-top: 10px;
+    font: 900 98px/1 "Fraunces", serif;
+    letter-spacing: -.015em;
+    background: linear-gradient(180deg, #ffffff 0%, #f4faff 45%, #bfdcf3 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 14px rgba(160,210,250,.45)) drop-shadow(0 3px 0 rgba(6,20,40,.35));
+  }
+  h1 .amp { font-style: italic; font-weight: 600; margin: 0 .14em 0 .1em;
+    background: linear-gradient(180deg, #d8efff, #8cc3ec); -webkit-background-clip: text; background-clip: text; }
+  .sub { margin-top: 6px; font: 700 33px/1 "Caveat", cursive; color: var(--ice); }
+
+  /* ---------- photos ---------- */
+  .shot {
+    position: absolute; z-index: 2;
+    padding: 9px;
+    background: linear-gradient(160deg, rgba(255,255,255,.96), rgba(230,242,252,.92));
+    border-radius: 6px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.7),
+      0 0 22px rgba(190,225,255,.45),
+      0 16px 34px -6px rgba(5,18,38,.55);
+  }
+  .shot img { display: block; border-radius: 3px; object-fit: cover; }
+  .tag {
+    position: absolute; left: 50%; bottom: -18px;
+    transform: translateX(-50%);
+    padding: 7px 18px 6px;
+    border-radius: 999px;
+    background: rgba(17,45,82,.92);
+    box-shadow: 0 0 0 1.5px rgba(207,230,247,.9), 0 6px 14px rgba(5,18,38,.35);
+    font: 700 23px/1 "Caveat", cursive;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .tag .flake { color: var(--glacier); font-size: 15px; margin: 0 4px; vertical-align: 2px; }
+
+  /* ---------- footer ---------- */
+  .note {
+    position: absolute; top: 934px; left: 0; width: 816px; text-align: center; z-index: 2;
+    font: 700 29px/1 "Caveat", cursive; color: var(--navy);
+  }
+  .drift { position: absolute; left: 0; bottom: 0; width: 816px; height: 98px; z-index: 2; }
+  .motto {
+    position: absolute; left: 0; width: 816px; bottom: 26px; z-index: 3; text-align: center;
+    font: 800 16px/1 "Nunito", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--navy);
+  }
+  .motto i { font-style: normal; color: var(--glacier); margin: 0 12px; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <canvas id="snow" width="816" height="1056"></canvas>
+
+  <header class="header">
+    <div class="eyebrow">Holiday<i>&#10052;</i>Team<i>&#10052;</i>Day</div>
+    <h1>Flannel<span class="amp">&amp;</span>Frost</h1>
+    <div class="sub">plaid, pals &amp; a little holiday frost</div>
+  </header>
+
+  <figure class="shot" style="left:46px; top:262px; transform:rotate(-1deg)">
+    <img src="photos/flannel-crew.jpg" width="462" height="616" alt="The team in plaid flannel shirts, posed together on and around a couch">
+    <figcaption class="tag">the whole flannel crew<span class="flake">&#10052;</span></figcaption>
+  </figure>
+
+  <figure class="shot" style="left:548px; top:254px; transform:rotate(2.5deg)">
+    <img src="photos/pj-comfy.jpg" width="212" height="283" alt="Coworker in a cozy hoodie, plaid pajama pants and slipper socks">
+    <figcaption class="tag">pj perfection<span class="flake">&#10052;</span></figcaption>
+  </figure>
+
+  <figure class="shot" style="left:544px; top:598px; transform:rotate(-2deg)">
+    <img src="photos/word-search.jpg" width="212" height="283" alt="Team doing a holiday word search around the conference table">
+    <figcaption class="tag">word-search showdown<span class="flake">&#10052;</span></figcaption>
+  </figure>
+
+  <p class="note">warm hearts &amp; frosty fun!</p>
+
+  <svg class="drift" viewBox="0 0 816 98" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="snowfill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3f0fa"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 40 C 90 14, 170 34, 250 26 C 340 16, 410 40, 500 30 C 590 20, 650 6, 730 20 C 770 27, 800 22, 816 18 L 816 98 L 0 98 Z" fill="#d6e9f7" opacity=".9"/>
+    <path d="M0 56 C 110 34, 200 52, 300 44 C 400 36, 470 60, 560 50 C 650 40, 720 30, 816 42 L 816 98 L 0 98 Z" fill="url(#snowfill)"/>
+  </svg>
+  <div class="motto">Same Team<i>&#10052;</i>Brighter Together</div>
+
+  <svg class="frost" id="frost" viewBox="0 0 816 1056" aria-hidden="true"></svg>
+</div>
+
+<script>
+// Seeded random so every render is identical.
+let seed = 20261209;
+const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+/* ---------- falling snow ---------- */
+(function () {
+  const c = document.getElementById("snow");
+  const scale = window.devicePixelRatio || 1;
+  c.width = 816 * scale; c.height = 1056 * scale;
+  c.style.width = "816px"; c.style.height = "1056px";
+  const ctx = c.getContext("2d");
+  ctx.scale(scale, scale);
+  for (let i = 0; i < 260; i++) {
+    const x = rnd() * 816, y = rnd() * 1056;
+    const r = 0.6 + rnd() ** 2.2 * 2.8;
+    const a = 0.25 + rnd() * 0.65 * (1 - y / 1400);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 1.8);
+    g.addColorStop(0, `rgba(255,255,255,${a})`);
+    g.addColorStop(0.55, `rgba(255,255,255,${a * 0.75})`);
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r * 1.8, 0, Math.PI * 2); ctx.fill();
+  }
+})();
+
+/* ---------- icicles, frost crystals, snowflakes ---------- */
+(function () {
+  const svg = document.getElementById("frost");
+  let out = `<defs>
+    <linearGradient id="icicle" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#d9eefc" stop-opacity=".9"/><stop offset="1" stop-color="#9fcbee" stop-opacity=".8"/></linearGradient>
+  </defs>`;
+
+  // icicle fringe along the top edge
+  let d = "M0 0 L816 0 L816 10";
+  for (let x = 816; x > 0;) {
+    const w = 10 + rnd() * 16;
+    const long = rnd() < 0.3;
+    const h = long ? 34 + rnd() * 30 : 10 + rnd() * 16;
+    const mid = x - w / 2;
+    d += ` L${(x - w * 0.1).toFixed(1)} ${(8 + rnd() * 4).toFixed(1)} Q${(mid + 2).toFixed(1)} ${(h * 0.7).toFixed(1)} ${mid.toFixed(1)} ${h.toFixed(1)} Q${(mid - 2).toFixed(1)} ${(h * 0.7).toFixed(1)} ${(x - w * 0.9).toFixed(1)} ${(8 + rnd() * 4).toFixed(1)}`;
+    x -= w;
+  }
+  d += " L0 10 Z";
+  out += `<path d="${d}" fill="url(#icicle)" filter="drop-shadow(0 2px 3px rgba(0,20,50,.35))"/>`;
+  out += `<path d="M0 0 H816 V9 H0Z" fill="#ffffff" opacity=".9"/>`;
+
+  // fern-like frost crystal growing from a point
+  function branch(x, y, ang, len, depth) {
+    if (depth === 0 || len < 3) return "";
+    const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+    let s = `M${x.toFixed(1)} ${y.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} `;
+    const steps = 4;
+    for (let k = 1; k <= steps; k++) {
+      const t = k / (steps + 1);
+      const bx = x + (x2 - x) * t, by = y + (y2 - y) * t;
+      const sub = len * (0.42 - t * 0.18);
+      s += branch(bx, by, ang - 1.05, sub, depth - 1);
+      s += branch(bx, by, ang + 1.05, sub, depth - 1);
+    }
+    return s;
+  }
+  function crystal(cx, cy, angles, len, op) {
+    let p = "";
+    for (const a of angles) p += branch(cx, cy, a, len * (0.75 + rnd() * 0.4), 3);
+    out += `<path d="${p}" stroke="#eef7ff" stroke-width=".9" stroke-linecap="round" fill="none" opacity="${op}"/>`;
+  }
+  crystal(0, 1056, [-0.35, -0.8, -1.25], 150, 0.55);
+  crystal(816, 1056, [Math.PI + 0.35, Math.PI + 0.8, Math.PI + 1.25], 150, 0.55);
+  crystal(0, 40, [0.25, 0.75, 1.2], 110, 0.35);
+  crystal(816, 40, [Math.PI - 0.25, Math.PI - 0.75, Math.PI - 1.2], 110, 0.35);
+
+  // six-armed snowflakes
+  function flake(x, y, s, op, rot) {
+    let arms = "";
+    for (let a = 0; a < 6; a++) {
+      arms += `<g transform="rotate(${a * 60})"><path d="M0 0 V-11 M0 -4 L-3 -7 M0 -4 L3 -7 M0 -8 L-2.2 -10.2 M0 -8 L2.2 -10.2"/></g>`;
+    }
+    out += `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s / 24})" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="${op}">${arms}<circle r="1.6" fill="#fff" stroke="none"/></g>`;
+  }
+  flake(150, 84, 34, 0.55, 10);
+  flake(666, 84, 34, 0.5, -8);
+  flake(130, 212, 20, 0.6, 20);
+  flake(690, 222, 24, 0.55, 5);
+  flake(40, 540, 22, 0.45, 15);
+  flake(784, 560, 22, 0.45, -12);
+  flake(150, 936, 26, 0.5, 0);
+  flake(670, 936, 26, 0.5, 12);
+
+  svg.innerHTML = out;
+})();
+</script>
+</body>
+</html>
