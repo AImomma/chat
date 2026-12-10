@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tinsel Takeover Fashionistas - collage</title>
+<style>
+  @font-face { font-family: "Playfair"; font-weight: 900; font-style: normal; src: url(fonts/playfair-display-latin-900-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Playfair"; font-weight: 900; font-style: italic; src: url(fonts/playfair-display-latin-900-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Playfair"; font-weight: 700; font-style: italic; src: url(fonts/playfair-display-latin-700-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Pinyon"; font-weight: 400; src: url(fonts/pinyon-script-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-weight: 600; src: url(fonts/montserrat-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url(fonts/montserrat-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Caveat"; font-weight: 700; src: url(fonts/caveat-latin-700-normal.woff2) format("woff2"); }
+
+  @page { size: 8.5in 11in; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #111; }
+  * { box-sizing: border-box; }
+
+  .page {
+    position: relative; width: 816px; height: 1056px; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 26% at 50% 12%, rgba(255, 79, 163, .30), transparent 70%),
+      radial-gradient(ellipse 55% 35% at 12% 70%, rgba(46, 196, 214, .18), transparent 70%),
+      radial-gradient(ellipse 55% 40% at 90% 55%, rgba(155, 77, 224, .24), transparent 70%),
+      linear-gradient(180deg, #2b0d38 0%, #1c0826 45%, #12051a 100%);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  /* faint spotlight beams from the top, like a runway */
+  .beams {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      conic-gradient(from 160deg at 18% -4%, transparent 0deg, rgba(255, 230, 250, .07) 12deg, transparent 26deg),
+      conic-gradient(from 174deg at 82% -4%, transparent 0deg, rgba(255, 230, 250, .07) 14deg, transparent 28deg);
+  }
+
+  svg.layer { position: absolute; inset: 0; width: 816px; height: 1056px; pointer-events: none; }
+  #glitter { z-index: 1; }
+  #garland { z-index: 2; }
+  #fringe { z-index: 40; }
+
+  /* ---------- header ---------- */
+  .header { position: absolute; left: 0; right: 0; top: 62px; text-align: center; z-index: 30; }
+  .kicker { font: 700 10px/1 "Montserrat", sans-serif; letter-spacing: .42em; text-transform: uppercase; color: #f6d77a; margin-left: .42em; }
+  .kicker i { font-style: normal; color: #ff7cc0; margin: 0 .5em; }
+  h1 {
+    margin: 6px 0 0; font: 900 74px/0.95 "Playfair", serif;
+    background: linear-gradient(176deg, #fff7d6 0%, #f8d877 30%, #d49a26 52%, #fff0b8 70%, #c48a1c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 0 rgba(90, 30, 10, .55)) drop-shadow(0 0 14px rgba(255, 190, 90, .28));
+  }
+  h1 em { font-style: italic; }
+  .script {
+    display: block; margin-top: -16px; transform: rotate(-4deg);
+    font: 400 56px/1.1 "Pinyon", cursive; color: #ffd9ef;
+    text-shadow: 0 0 10px rgba(255, 79, 163, .85), 0 0 22px rgba(255, 79, 163, .45), 0 2px 0 #7a1250;
+  }
+
+  /* ---------- photo pieces ---------- */
+  .item { position: absolute; }
+  .item .crop { width: 100%; height: 100%; overflow: hidden; }
+  .item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .tile { background: #fffaf2; padding: 5px; box-shadow: 0 8px 18px rgba(0, 0, 0, .55); }
+  .pol  { background: #fffaf2; padding: 8px 8px 30px; box-shadow: 0 10px 22px rgba(0, 0, 0, .55); }
+  .pol .cap {
+    position: absolute; left: 0; right: 0; bottom: 3px; text-align: center;
+    font: 700 19px/1 "Caveat", cursive; color: #4a1550;
+  }
+  .gold { padding: 5px; box-shadow: 0 10px 24px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 230, 160, .4);
+          background: linear-gradient(135deg, #fff2bf, #d8a436 35%, #fff4c8 55%, #b07a16 80%, #f3d27a); }
+  .arch, .arch .crop { border-radius: 999px 999px 8px 8px; }
+  .circle, .circle .crop { border-radius: 50%; }
+
+  .tape {
+    position: absolute; width: 74px; height: 20px; left: 50%; top: -10px; margin-left: -37px; z-index: 2;
+    opacity: .82; box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  }
+
+  /* ---------- foil award stickers ---------- */
+  .sticker { position: absolute; z-index: 35; }
+  .sticker svg { display: block; overflow: visible; }
+
+  .note {
+    position: absolute; left: 318px; top: 900px; width: 236px; z-index: 18; text-align: center; transform: rotate(-4deg);
+    font: 700 27px/1.05 "Caveat", cursive; color: #ffd1ea; text-shadow: 0 0 10px rgba(255, 79, 163, .6), 0 2px 0 #4a0f35;
+  }
+
+  /* ---------- footer ribbon ---------- */
+  .ribbon {
+    position: absolute; left: 50%; top: 1000px; transform: translateX(-50%); z-index: 36; white-space: nowrap;
+    padding: 9px 30px 10px; border-radius: 40px;
+    background: linear-gradient(180deg, #3a1048, #220a2c);
+    box-shadow: 0 0 0 2px #e6b84a, 0 0 0 4px #3a1048, 0 0 0 5px rgba(255, 220, 140, .5), 0 10px 22px rgba(0, 0, 0, .6);
+    font: italic 700 23px/1 "Playfair", serif; color: #fff;
+  }
+  .ribbon b {
+    background: linear-gradient(176deg, #fff7d6 0%, #f8d877 35%, #d49a26 60%, #fff0b8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .ribbon .spark { color: #ff7cc0; font-style: normal; font-size: 16px; margin: 0 12px; position: relative; top: -3px; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <div class="beams"></div>
+  <svg class="layer" id="glitter" viewBox="0 0 816 1056" aria-hidden="true"></svg>
+  <svg class="layer" id="garland" viewBox="0 0 816 1056" aria-hidden="true"></svg>
+
+  <div class="header">
+    <div class="kicker"><i>&#10022;</i>The Holiday Runway Collection<i>&#10022;</i></div>
+    <h1>Tinsel <em>Takeover</em></h1>
+    <span class="script">Fashionistas</span>
+  </div>
+
+  <div id="collage"></div>
+
+  <div class="note">16 looks,<br>1 fabulous team</div>
+
+  <div class="ribbon"><span class="spark">&#10022;</span>Wrapped, <b>Tinseled</b> &amp; Runway Ready<span class="spark">&#10022;</span></div>
+
+  <svg class="layer" id="fringe" viewBox="0 0 816 1056" aria-hidden="true"></svg>
+</div>
+
+<script>
+  // seeded random so every render is identical
+  let seed = 20261211;
+  function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+
+  const COLORS = [
+    ["#7fe7f2", "#1aa6b8", "#0b5f6b"], // teal
+    ["#d9a6ff", "#8c3fd6", "#4a1a7a"], // purple
+    ["#9ff0b8", "#23a85c", "#0e5a30"], // green
+    ["#fff0b0", "#e0aa2e", "#8a5e0a"], // gold
+    ["#ffc2e2", "#ff3f9a", "#8c0f4f"], // pink
+    ["#ffffff", "#c9ced6", "#7c838e"], // silver
+    ["#ffb0b4", "#e2363f", "#7a1016"], // red
+  ];
+  function gradDefs(prefix) {
+    let d = "<defs>";
+    COLORS.forEach((c, i) => {
+      d += `<linearGradient id="${prefix}${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset=".3" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset=".8" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
+    });
+    return d + "</defs>";
+  }
+
+  /* ---------- the photos ----------
+     type: tile | pol (polaroid w/ caption) | arch | circle
+     x, y, w, h = box on the page; r = rotation; z = stacking; zoom = "scale originX originY" */
+  const PHOTOS = [
+    { src: "img9761", type: "arch",   x: 262, y: 214, w: 292, h: 388, r: 0,  z: 20, zoom: "1.22 50% 62%" },
+    { src: "img9764", type: "pol",    x: 18,  y: 218, w: 250, h: 220, r: -4, z: 12, zoom: "1.28 52% 52%", cap: "the whole squad", tape: 3 },
+    { src: "img9737", type: "pol",    x: 552, y: 214, w: 248, h: 176, r: 4,  z: 12, zoom: "1.12 50% 70%", cap: "dance break!", tape: 4 },
+    { src: "img9741", type: "tile",   x: 574, y: 398, w: 222, h: 128, r: -3, z: 13, zoom: "1.2 45% 55%" },
+    { src: "img9756", type: "circle", x: 22,  y: 448, w: 158, h: 158, r: 0,  z: 14, zoom: "1.45 40% 35%" },
+    { src: "img9748", type: "tile",   x: 160, y: 436, w: 118, h: 158, r: 6,  z: 15, zoom: "1.3 50% 48%" },
+    { src: "img9751", type: "tile",   x: 22,  y: 618, w: 104, h: 186, r: -4, z: 13, zoom: "1.5 40% 52%" },
+    { src: "img9755", type: "tile",   x: 132, y: 606, w: 132, h: 176, r: 3,  z: 14, zoom: "1.5 50% 58%" },
+    { src: "img9762", type: "pol",    x: 282, y: 612, w: 208, h: 250, r: -2, z: 16, zoom: "1.12 50% 55%", cap: "wrapped & ready", tape: 0 },
+    { src: "img9747", type: "tile",   x: 568, y: 538, w: 116, h: 156, r: -5, z: 14, zoom: "1.6 50% 55%" },
+    { src: "img9766", type: "gold",   x: 682, y: 532, w: 118, h: 158, r: 4,  z: 15, zoom: "1.08 50% 58%" },
+    { src: "img9758", type: "tile",   x: 500, y: 706, w: 100, h: 178, r: 4,  z: 15, zoom: "1.8 50% 62%" },
+    { src: "img9757", type: "tile",   x: 700, y: 704, w: 100, h: 178, r: -3, z: 15, zoom: "1.7 45% 60%" },
+    { src: "img9738", type: "tile",   x: 568, y: 880, w: 228, h: 120, r: -2, z: 17, zoom: "1.35 45% 100%" },
+    { src: "img9744", type: "pol",    x: 18,  y: 806, w: 172, h: 196, r: 3,  z: 16, zoom: "1.15 50% 60%", cap: "wrap stars", tape: 1 },
+    { src: "img9743", type: "tile",   x: 188, y: 830, w: 116, h: 150, r: -4, z: 17, zoom: "1.2 55% 60%" },
+  ];
+
+  (function () {
+    const root = document.getElementById("collage");
+    PHOTOS.forEach((p) => {
+      const el = document.createElement("div");
+      let cls = "item " + (p.type === "arch" || p.type === "circle" ? "gold " + p.type : p.type);
+      el.className = cls;
+      Object.assign(el.style, { left: p.x + "px", top: p.y + "px", width: p.w + "px", height: p.h + "px", transform: `rotate(${p.r}deg)`, zIndex: p.z });
+      const [z, ox, oy] = p.zoom.split(" ");
+      el.innerHTML = `<div class="crop"><img src="photos/${p.src}.jpg" style="transform:scale(${z});transform-origin:${ox} ${oy}"></div>` +
+        (p.cap ? `<div class="cap">${p.cap}</div>` : "") +
+        (p.tape !== undefined ? `<div class="tape" style="background:linear-gradient(90deg, ${COLORS[p.tape][1]}, ${COLORS[p.tape][0]} 50%, ${COLORS[p.tape][1]}); transform:rotate(${(p.r * -1.5 + 3).toFixed(1)}deg)"></div>` : "");
+      root.appendChild(el);
+    });
+  })();
+
+  /* ---------- foil award stickers ---------- */
+  const STICKERS = [
+    { x: 488, y: 196, d: 96,  r: 12,  lines: ["BEST", "DRESSED"], fill: "gold" },
+    { x: 2,   y: 428, d: 84,  r: -12, lines: ["TINSEL", "QUEEN"],  fill: "pink" },
+    { x: 474, y: 560, d: 86,  r: 10,  lines: ["SLEIGH", "ALL DAY"], fill: "teal" },
+    { x: 604, y: 668, d: 80,  r: -8,  lines: ["STRIKE", "A POSE"], fill: "gold" },
+  ];
+  (function () {
+    const page = document.getElementById("page");
+    const FILLS = {
+      gold: ["#fff2bf", "#e0aa2e", "#8a5e0a", "#3a1048"],
+      pink: ["#ffd0ea", "#ff3f9a", "#8c0f4f", "#ffffff"],
+      teal: ["#c8f6fb", "#1aa6b8", "#0b5f6b", "#ffffff"],
+    };
+    STICKERS.forEach((s, n) => {
+      const [hi, mid, lo, ink] = FILLS[s.fill];
+      const R = s.d / 2, bumps = 22;
+      let d = "";
+      for (let i = 0; i <= bumps * 2; i++) {
+        const a = (i / (bumps * 2)) * Math.PI * 2;
+        const rr = i % 2 ? R * .9 : R;
+        d += (i ? "L" : "M") + (R + rr * Math.cos(a)).toFixed(2) + "," + (R + rr * Math.sin(a)).toFixed(2);
+      }
+      const fs = s.d * .17;
+      const el = document.createElement("div");
+      el.className = "sticker";
+      Object.assign(el.style, { left: s.x + "px", top: s.y + "px", transform: `rotate(${s.r}deg)` });
+      el.innerHTML = `<svg width="${s.d}" height="${s.d}" viewBox="0 0 ${s.d} ${s.d}">
+        <defs><linearGradient id="sg${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${mid}"/><stop offset=".6" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient></defs>
+        <path d="${d}Z" fill="url(#sg${n})" stroke="${lo}" stroke-width="1" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))"/>
+        <circle cx="${R}" cy="${R}" r="${R * .72}" fill="none" stroke="${ink}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+        <text x="${R}" y="${R - fs * .15}" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="${fs}" letter-spacing="1" fill="${ink}">${s.lines[0]}</text>
+        <text x="${R}" y="${R + fs * 1.05}" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="${fs * .82}" letter-spacing="1" fill="${ink}">${s.lines[1]}</text>
+        <text x="${R}" y="${R - fs * 1.35}" text-anchor="middle" font-size="${fs * .8}" fill="${ink}">&#10022;</text>
+      </svg>`;
+      page.appendChild(el);
+    });
+  })();
+
+  /* ---------- tinsel fringe curtain across the top ---------- */
+  (function () {
+    const svg = document.getElementById("fringe");
+    let out = gradDefs("v");
+    out += `<defs><linearGradient id="rail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5e0a"/><stop offset=".45" stop-color="#fff0b0"/><stop offset=".6" stop-color="#e0aa2e"/><stop offset="1" stop-color="#8a5e0a"/></linearGradient></defs>`;
+    for (let layer = 0; layer < 2; layer++) {
+      const n = layer ? 230 : 170;
+      for (let i = 0; i < n; i++) {
+        const x = -6 + rnd() * 828;
+        const len = (layer ? 20 : 30) + rnd() * (layer ? 28 : 24) + 9 * Math.sin(x / 70);
+        const w = 2.2 + rnd() * 2.6;
+        const sway = (rnd() - .5) * 10;
+        const ci = Math.floor(rnd() * COLORS.length);
+        let d = `M${x.toFixed(1)},0`;
+        for (let s = 1; s <= 6; s++) {
+          const t = s / 6;
+          d += ` L${(x + sway * t * t + (s % 2 ? 1.2 : -1.2)).toFixed(1)},${(len * t).toFixed(1)}`;
+        }
+        out += `<path d="${d}" stroke="url(#v${ci})" stroke-width="${w.toFixed(2)}" stroke-linecap="square" fill="none" opacity="${layer ? .95 : .65}"/>`;
+      }
+    }
+    out += `<rect x="0" y="0" width="816" height="7" fill="url(#rail)"/><rect x="0" y="7" width="816" height="1.2" fill="#5a3a06" opacity=".6"/>`;
+    svg.innerHTML = out;
+  })();
+
+  /* ---------- fluffy tinsel garland swag behind the photos ---------- */
+  (function () {
+    const svg = document.getElementById("garland");
+    let out = gradDefs("g");
+    function swag(p0, p1, p2, ci, thick) {
+      const N = 1500;
+      for (let i = 0; i < N; i++) {
+        const t = i / N, u = 1 - t;
+        const x = u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0];
+        const y = u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1];
+        const a = rnd() * Math.PI * 2, L = thick * (.5 + rnd() * .7);
+        const c = rnd() < .75 ? ci : Math.floor(rnd() * COLORS.length);
+        out += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + Math.cos(a) * L).toFixed(1)}" y2="${(y + Math.sin(a) * L).toFixed(1)}" stroke="url(#g${c})" stroke-width="${(1.2 + rnd() * 1.6).toFixed(2)}" stroke-linecap="round" opacity=".9"/>`;
+      }
+    }
+    swag([-20, 520], [300, 720], [836, 480], 1, 20);   // purple swag
+    swag([-20, 760], [420, 990], [836, 760], 0, 20);   // teal swag
+    svg.innerHTML = out;
+  })();
+
+  /* ---------- glitter + sparkles on the background ---------- */
+  (function () {
+    const svg = document.getElementById("glitter");
+    let out = "";
+    const tints = ["#ffffff", "#ffe08a", "#ff9fd0", "#9ff3ff", "#d6b0ff"];
+    for (let i = 0; i < 320; i++) {
+      const x = rnd() * 816, y = rnd() * 1056;
+      const r = 0.5 + rnd() ** 2.4 * 2.2;
+      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.6).toFixed(2)}" fill="${tints[Math.floor(rnd() * tints.length)]}" opacity="${((0.25 + rnd() * 0.6) * .55).toFixed(2)}"/>`;
+    }
+    function star(x, y, s, color) {
+      const k = s * .18;
+      return `<path d="M${x},${y - s} Q${x + k},${y - k} ${x + s},${y} Q${x + k},${y + k} ${x},${y + s} Q${x - k},${y + k} ${x - s},${y} Q${x - k},${y - k} ${x},${y - s}Z" fill="${color}"/>`;
+    }
+    [[92, 140, 13], [726, 132, 15], [150, 196, 6], [668, 196, 7], [40, 1030, 9], [776, 1030, 10]]
+      .forEach(([x, y, s], i) => { out += star(x, y, s, i % 2 ? "#ffe9a8" : "#ffd1ea"); });
+    svg.innerHTML = out;
+  })();
+</script>
+</body>
+</html>
