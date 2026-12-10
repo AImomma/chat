@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tinsel Takeover Fashionistas</title>
+<style>
+  @font-face { font-family: "Playfair"; font-weight: 900; font-style: normal; src: url(fonts/playfair-display-latin-900-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Playfair"; font-weight: 900; font-style: italic; src: url(fonts/playfair-display-latin-900-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Playfair"; font-weight: 700; font-style: italic; src: url(fonts/playfair-display-latin-700-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Pinyon"; font-weight: 400; src: url(fonts/pinyon-script-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-weight: 600; src: url(fonts/montserrat-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url(fonts/montserrat-latin-700-normal.woff2) format("woff2"); }
+
+  @page { size: 8.5in 11in; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #111; }
+  * { box-sizing: border-box; }
+
+  .page {
+    position: relative; width: 816px; height: 1056px; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 30% at 50% 14%, rgba(255, 79, 163, .30), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 15% 85%, rgba(46, 196, 214, .16), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 88% 70%, rgba(155, 77, 224, .22), transparent 70%),
+      linear-gradient(180deg, #2b0d38 0%, #1c0826 45%, #12051a 100%);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  svg.layer { position: absolute; inset: 0; width: 816px; height: 1056px; pointer-events: none; }
+  #glitter { z-index: 1; }
+  #fringe { z-index: 6; }
+
+  /* ---------- header ---------- */
+  .header { position: absolute; left: 0; right: 0; top: 66px; text-align: center; z-index: 5; }
+  .kicker {
+    font: 700 10.5px/1 "Montserrat", sans-serif; letter-spacing: .42em; text-transform: uppercase;
+    color: #f6d77a; margin-left: .42em;
+  }
+  .kicker i { font-style: normal; color: #ff7cc0; margin: 0 .5em; }
+  h1 {
+    margin: 8px 0 0; font: 900 80px/0.95 "Playfair", serif; letter-spacing: -.01em;
+    background: linear-gradient(176deg, #fff7d6 0%, #f8d877 30%, #d49a26 52%, #fff0b8 70%, #c48a1c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 0 rgba(90, 30, 10, .55)) drop-shadow(0 0 14px rgba(255, 190, 90, .28));
+  }
+  h1 em { font-style: italic; }
+  .script {
+    display: block; margin-top: -18px; transform: rotate(-4deg);
+    font: 400 60px/1.1 "Pinyon", cursive; color: #ffd9ef;
+    text-shadow: 0 0 10px rgba(255, 79, 163, .85), 0 0 22px rgba(255, 79, 163, .45), 0 2px 0 #7a1250;
+  }
+
+  /* ---------- runway grid ---------- */
+  .grid { position: absolute; left: 36px; right: 36px; top: 238px; z-index: 3; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; gap: 8px; }
+  .ph {
+    position: relative; flex-basis: 0; min-width: 0; padding: 2.5px; border-radius: 4px;
+    background: linear-gradient(135deg, #fff2bf, #d8a436 35%, #fff4c8 55%, #b07a16 80%, #f3d27a);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .45);
+  }
+  .crop { width: 100%; height: 100%; overflow: hidden; border-radius: 2px; }
+  .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .look {
+    position: absolute; left: 7px; bottom: 7px; padding: 3px 6px 3px 7px; border-radius: 2px;
+    font: 700 7.5px/1 "Montserrat", sans-serif; letter-spacing: .22em; color: #fff;
+    background: rgba(20, 5, 26, .72); border-left: 2px solid #ff4fa3;
+  }
+  .look.cover { background: linear-gradient(90deg, #f8d877, #d49a26); color: #2b0d38; border-left-color: #fff; font-size: 8.5px; }
+
+  /* ---------- footer ---------- */
+  .footer { position: absolute; left: 0; right: 0; top: 1009px; text-align: center; z-index: 5; }
+  .motto {
+    display: inline-block; font: italic 700 25px/1 "Playfair", serif; color: #fff;
+    letter-spacing: .01em;
+  }
+  .motto b {
+    font-weight: 700;
+    background: linear-gradient(176deg, #fff7d6 0%, #f8d877 35%, #d49a26 60%, #fff0b8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .motto .spark { color: #ff7cc0; font-style: normal; font-size: 18px; margin: 0 14px; position: relative; top: -3px; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <svg class="layer" id="glitter" viewBox="0 0 816 1056" aria-hidden="true"></svg>
+
+  <div class="header">
+    <div class="kicker"><i>&#10022;</i>The Holiday Runway Collection<i>&#10022;</i></div>
+    <h1>Tinsel <em>Takeover</em></h1>
+    <span class="script">Fashionistas</span>
+  </div>
+
+  <div class="grid">
+    <div class="row" style="height:252px">
+      <div class="ph" style="flex-grow:.75"><img src="photos/img9761.jpg" data-zoom="1.22 50% 62%" style="object-position:50% 38%"><span class="look cover">COVER LOOK</span></div>
+      <div class="ph" style="flex-grow:1.333"><img src="photos/img9764.jpg" data-zoom="1.3 52% 52%" style="object-position:50% 55%"><span class="look">LOOK 02</span></div>
+      <div class="ph" style="flex-grow:.5625"><img src="photos/img9751.jpg" data-zoom="1.6 40% 52%" style="object-position:50% 52%"><span class="look">LOOK 03</span></div>
+    </div>
+    <div class="row" style="height:164px">
+      <div class="ph" style="flex-grow:1.778"><img src="photos/img9737.jpg" data-zoom="1.15 50% 70%" style="object-position:50% 55%"><span class="look">LOOK 04</span></div>
+      <div class="ph" style="flex-grow:.75"><img src="photos/img9748.jpg" data-zoom="1.25 50% 50%" style="object-position:50% 38%"><span class="look">LOOK 05</span></div>
+      <div class="ph" style="flex-grow:.75"><img src="photos/img9762.jpg" data-zoom="1.2 50% 55%" style="object-position:50% 50%"><span class="look">LOOK 06</span></div>
+      <div class="ph" style="flex-grow:.75"><img src="photos/img9756.jpg" data-zoom="1.15 35% 40%" style="object-position:50% 35%"><span class="look">LOOK 07</span></div>
+    </div>
+    <div class="row" style="height:150px">
+      <div class="ph" style="flex-grow:.5625"><img src="photos/img9758.jpg" data-zoom="1.8 50% 62%" style="object-position:50% 62%"><span class="look">LOOK 08</span></div>
+      <div class="ph" style="flex-grow:.75"><img src="photos/img9744.jpg" data-zoom="1.15 50% 60%" style="object-position:50% 55%"><span class="look">LOOK 09</span></div>
+      <div class="ph" style="flex-grow:1.778"><img src="photos/img9741.jpg" data-zoom="1.2 50% 55%" style="object-position:50% 50%"><span class="look">LOOK 10</span></div>
+      <div class="ph" style="flex-grow:.75"><img src="photos/img9743.jpg" data-zoom="1.2 55% 60%" style="object-position:50% 55%"><span class="look">LOOK 11</span></div>
+      <div class="ph" style="flex-grow:.5625"><img src="photos/img9757.jpg" data-zoom="1.7 45% 60%" style="object-position:50% 62%"><span class="look">LOOK 12</span></div>
+    </div>
+    <div class="row" style="height:164px">
+      <div class="ph" style="flex-grow:.75"><img src="photos/img9755.jpg" data-zoom="1.5 50% 58%" style="object-position:50% 45%"><span class="look">LOOK 13</span></div>
+      <div class="ph" style="flex-grow:1.778"><img src="photos/img9738.jpg" data-zoom="1.35 45% 100%" style="object-position:50% 55%"><span class="look">LOOK 14</span></div>
+      <div class="ph" style="flex-grow:.75"><img src="photos/img9747.jpg" data-zoom="1.6 50% 55%" style="object-position:50% 45%"><span class="look">LOOK 15</span></div>
+      <div class="ph" style="flex-grow:.75"><img src="photos/img9766.jpg" data-zoom="1.04 50% 58%" style="object-position:50% 58%"><span class="look">LOOK 16</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="motto"><span class="spark">&#10022;</span>Wrapped, <b>Tinseled</b> &amp; Runway Ready<span class="spark">&#10022;</span></div>
+  </div>
+
+  <svg class="layer" id="fringe" viewBox="0 0 816 1056" aria-hidden="true"></svg>
+</div>
+
+<script>
+  /* tighter crop on each photo: data-zoom="scale originX originY" */
+  document.querySelectorAll(".ph img").forEach((img) => {
+    const wrap = document.createElement("div"); wrap.className = "crop";
+    img.replaceWith(wrap); wrap.appendChild(img);
+    const [z, ox, oy] = (img.dataset.zoom || "1 50% 50%").split(" ");
+    img.style.transform = `scale(${z})`; img.style.transformOrigin = `${ox} ${oy}`;
+  });
+
+  // seeded random so every render is identical
+  let seed = 20261210;
+  function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+
+  const COLORS = [
+    ["#7fe7f2", "#1aa6b8", "#0b5f6b"], // teal
+    ["#d9a6ff", "#8c3fd6", "#4a1a7a"], // purple
+    ["#9ff0b8", "#23a85c", "#0e5a30"], // green
+    ["#fff0b0", "#e0aa2e", "#8a5e0a"], // gold
+    ["#ffc2e2", "#ff3f9a", "#8c0f4f"], // pink
+    ["#ffffff", "#c9ced6", "#7c838e"], // silver
+    ["#ffb0b4", "#e2363f", "#7a1016"], // red
+  ];
+
+  /* ---------- tinsel fringe curtain across the top ---------- */
+  (function () {
+    const svg = document.getElementById("fringe");
+    let defs = "<defs>";
+    COLORS.forEach((c, i) => {
+      defs += `<linearGradient id="t${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c[2]}"/><stop offset=".45" stop-color="${c[0]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
+      defs += `<linearGradient id="v${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset=".3" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset=".8" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
+    });
+    defs += "</defs>";
+    let out = defs;
+    // back layer (darker, longer) then front layer
+    for (let layer = 0; layer < 2; layer++) {
+      const n = layer ? 230 : 170;
+      for (let i = 0; i < n; i++) {
+        const x = -6 + rnd() * 828;
+        const len = (layer ? 22 : 34) + rnd() * (layer ? 30 : 26) + 10 * Math.sin(x / 70);
+        const w = 2.2 + rnd() * 2.6;
+        const sway = (rnd() - .5) * 10;
+        const ci = Math.floor(rnd() * COLORS.length);
+        const op = layer ? .95 : .65;
+        // each strand is a thin ribbon curving slightly; crinkle with small zigzag
+        let d = `M${x.toFixed(1)},0`;
+        const steps = 6;
+        for (let s = 1; s <= steps; s++) {
+          const t = s / steps;
+          const xx = x + sway * t * t + (s % 2 ? 1.2 : -1.2);
+          d += ` L${xx.toFixed(1)},${(len * t).toFixed(1)}`;
+        }
+        out += `<path d="${d}" stroke="url(#v${ci})" stroke-width="${w.toFixed(2)}" stroke-linecap="square" fill="none" opacity="${op}"/>`;
+      }
+    }
+    // gold header rail
+    out += `<rect x="0" y="0" width="816" height="7" fill="url(#t3)"/>`;
+    out += `<rect x="0" y="7" width="816" height="1.2" fill="#5a3a06" opacity=".6"/>`;
+    svg.innerHTML = out;
+  })();
+
+  /* ---------- glitter + sparkles on the background ---------- */
+  (function () {
+    const svg = document.getElementById("glitter");
+    let out = `<defs><radialGradient id="dot"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+    const tints = ["#ffffff", "#ffe08a", "#ff9fd0", "#9ff3ff", "#d6b0ff"];
+    for (let i = 0; i < 320; i++) {
+      const x = rnd() * 816, y = rnd() * 1056;
+      const r = 0.5 + rnd() ** 2.4 * 2.2;
+      const a = 0.25 + rnd() * 0.6;
+      const tint = tints[Math.floor(rnd() * tints.length)];
+      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.6).toFixed(2)}" fill="${tint}" opacity="${(a * .55).toFixed(2)}"/>`;
+    }
+    // four-point sparkles
+    function star(x, y, s, color, op) {
+      const k = s * .18;
+      return `<path d="M${x},${y - s} Q${x + k},${y - k} ${x + s},${y} Q${x + k},${y + k} ${x},${y + s} Q${x - k},${y + k} ${x - s},${y} Q${x - k},${y - k} ${x},${y - s}Z" fill="${color}" opacity="${op}"/>`;
+    }
+    const big = [[86, 150, 13], [732, 140, 15], [120, 214, 7], [700, 214, 8], [40, 1010, 9], [776, 1004, 10], [190, 120, 6], [628, 112, 6]];
+    big.forEach(([x, y, s], i) => { out += star(x, y, s, i % 2 ? "#ffe9a8" : "#ffd1ea", .95); });
+    svg.innerHTML = out;
+  })();
+</script>
+</body>
+</html>
